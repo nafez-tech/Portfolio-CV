@@ -36,16 +36,16 @@ img {
 // Hero section //
 //
 .hero-section {
-	padding: 130px 0;
+	padding: 130px 0 40px;
 }
 @include breakpoint-less(lg) {
 	.hero-section {
-		padding: 110px 0;
+		padding: 110px 0 35px;
 	}
 }
 @include breakpoint-less(md) {
 	.hero-section {
-		padding: 90px 0;
+		padding: 90px 0 25px;
 	}
 }
 
