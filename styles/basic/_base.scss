@@ -54,17 +54,17 @@ img {
 }
 @include breakpoint-above(md) {
 	.hero-heading {
-		font-size: 6rem;
+		font-size: 4rem;
 	}
 }
 @include breakpoint-above(lg) {
 	.hero-heading {
-		font-size: 7rem;
+		font-size: 5rem;
 	}
 }
 @include breakpoint-above(xl) {
 	.hero-heading {
-		font-size: 8rem;
+		font-size: 6rem;
 	}
 }
 
