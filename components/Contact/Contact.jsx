@@ -13,29 +13,49 @@ const Contact = () => {
     const [submitStatus, setSubmitStatus] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (e) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     setLoading(true);
+    setSubmitStatus(null);
 
-    const response = await fetch(API_ROUTES.POST_CONTACT, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-    });
-    if (response.ok) {
-        setSubmitStatus('success');
-        setFormData({
-        name: "",
-        email: "",
-        message: "",
-        subject: '',
-      })
-      setLoading(false);
-    } else {
+    const payload = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
         setSubmitStatus('error');
+        setLoading(false);
+        return;
+    }
+
+    try {
+        const response = await fetch(API_ROUTES.POST_CONTACT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (response.ok) {
+            setSubmitStatus('success');
+            setFormData({
+                name: '',
+                email: '',
+                subject: '',
+                message: '',
+            });
+        } else {
+            setSubmitStatus('error');
+        }
+    } catch (error) {
+        console.error('Contact form error:', error);
+        setSubmitStatus('error');
+    } finally {
+        setLoading(false);
     }
 };
 
