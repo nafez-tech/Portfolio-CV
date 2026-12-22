@@ -121,7 +121,8 @@
 // Gradient Text //
 //
 .text-gradient {
-	background: -webkit-linear-gradient(45deg, #ff82f3 0%, #7b13ff 50%, #400d64 100%);
+	background: -webkit-linear-gradient(45deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+	background: linear-gradient(45deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 }
